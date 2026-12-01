@@ -14,8 +14,9 @@ import pandas as pd
 
 SEED = 42
 START, END = "2026-01-01", "2026-11-30"
-# TODO verify dates before video (Ramadan 2026, Morocco)
-RAMADAN_2026 = ("2026-02-18", "2026-03-19")
+# Ramadan 1447 in Morocco: 19 Feb to 19 Mar 2026 (Eid al-Fitr on Fri 20 Mar),
+# per the Ministry of Habous announcements (Le Matin, Hespress, Medias24).
+RAMADAN_2026 = ("2026-02-19", "2026-03-19")
 RAW_PATH = Path(__file__).parent / "data" / "raw" / "ventes_hanout_2026.csv"
 
 # canonical product name -> unit price (DH)
