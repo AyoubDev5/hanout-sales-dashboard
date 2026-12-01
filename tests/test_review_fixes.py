@@ -54,7 +54,8 @@ def test_app_runs_with_honest_labels(db, monkeypatch):
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
     assert not at.exception
     labels = [m.label for m in at.metric]
-    assert labels == ["Gross sales", "Sales lines", "Average sale", "Credit sales (carnet)"]
+    assert labels[:4] == ["Gross sales", "Sales lines", "Average sale", "Credit sales (carnet)"]
+    assert labels[4:] == ["Rows removed", "Rows moved to returns", "Values fixed"]
 
 
 def test_no_deprecated_width_argument():

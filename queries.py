@@ -65,6 +65,19 @@ def ventes_par_ville(db_path: str, mois: list[str] | None = None, ville: str | N
         FROM v_ventes{where} GROUP BY ville ORDER BY ventes DESC""", params)
 
 
+_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+def ventes_par_jour(db_path: str, mois: list[str] | None = None, ville: str | None = None) -> pd.DataFrame:
+    """Revenue per weekday, Monday first."""
+    where, params = _where(mois, ville)
+    d = _read(db_path, f"""SELECT CAST(strftime('%w', jour) AS INTEGER) AS w, SUM(montant) AS ventes
+        FROM v_ventes{where} GROUP BY w""", params)
+    d["jour_nom"] = d["w"].map(lambda w: _DAYS[(w - 1) % 7])  # sqlite: 0 = Sunday
+    d["ordre"] = (d["w"] - 1) % 7
+    return d.sort_values("ordre")[["jour_nom", "ventes"]].reset_index(drop=True)
+
+
 def cleaning_report(db_path: str) -> pd.DataFrame:
     return _read(db_path, "SELECT * FROM cleaning_report")
 

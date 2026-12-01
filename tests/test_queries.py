@@ -55,6 +55,14 @@ def test_cities_and_report(db):
     assert "etape" in cleaning_report(db).columns
 
 
+def test_ventes_par_jour(db):
+    from queries import ventes_par_jour
+    d = ventes_par_jour(db)
+    assert list(d["jour_nom"]) == ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    assert round(d["ventes"].sum(), 2) == round(kpis(db)["ca"], 2)
+    assert ventes_par_jour(db, mois=["2026-12"]).empty
+
+
 def test_options(db):
     m, v = options(db)
     assert len(m) == 11 and sorted(v) == ["Berkane", "Nador", "Oujda", "Taourirt"]
