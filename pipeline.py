@@ -50,7 +50,7 @@ def results_markdown(db_path: str = str(DB_PATH)) -> str:
                     (start, end))[0]
         top_p = df("SELECT produit, ventes FROM v_top_produits LIMIT 3")
         top10 = one("SELECT SUM(part) FROM (SELECT part FROM v_top_clients LIMIT 10)")[0]
-        n_clients = one("SELECT COUNT(*) FROM v_top_clients")[0]
+        n_clients = one("SELECT COUNT(*) FROM clients WHERE nom <> 'unknown'")[0]
         carnet = one("SELECT SUM(ventes_carnet) FROM v_credit")[0]
         day = one("SELECT jour_nom, ventes FROM v_jour_semaine ORDER BY ventes DESC LIMIT 1")
         cities = df("SELECT ville, ventes, clients FROM v_villes")
@@ -69,19 +69,20 @@ def results_markdown(db_path: str = str(DB_PATH)) -> str:
         *[f"| {r.etape} | {r.lignes} | {r.type} |" for r in report.itertuples()],
         "",
         "## Sales",
-        f"- Total revenue: {_dh(ca)} from {orders} sales · average basket {_dh(ca / orders)}",
+        f"- Gross sales: {_dh(ca)} from {orders} sales lines · average sale {_dh(ca / orders)}",
+        f"- Net sales after returns: {_dh(ca - ret_dh)}",
         f"- Best month: {best['mois']} with {_dh(best['ventes'])}",
         f"- Ramadan ({start} to {end}): {_dh(r_in)} per day vs {_dh(r_out)} per day the rest "
         f"of the year ({(r_in / r_out - 1) * 100:+.0f}%)",
         "- Top 3 products: " + ", ".join(f"{r.produit} {_dh(r.ventes)}" for r in top_p.itertuples()),
-        f"- Top 10 clients (out of {n_clients}) make {top10 * 100:.1f}% of revenue",
+        f"- Top 10 clients (out of {n_clients} named clients) make {top10 * 100:.1f}% of revenue",
         f"- Credit sales (carnet): {_dh(carnet)} ({carnet / ca * 100:.1f}% of revenue)",
         f"- Best weekday: {day[0]} ({_dh(day[1])})",
         "",
         "| month | revenue | sales |", "|---|---:|---:|",
         *[f"| {r.mois} | {_dh(r.ventes)} | {r.commandes} |" for r in months.itertuples()],
         "",
-        "| city | revenue | clients |", "|---|---:|---:|",
+        "| city | revenue | named clients |", "|---|---:|---:|",
         *[f"| {r.ville} | {_dh(r.ventes)} | {r.clients} |" for r in cities.itertuples()],
         "",
         "## Sources",

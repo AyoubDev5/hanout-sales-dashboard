@@ -168,4 +168,7 @@ if __name__ == "__main__":
     raw = pd.read_csv(RAW_PATH, dtype=str, keep_default_na=False)
     tables, report = clean(raw)
     write_db(tables, report, str(DB_PATH))
+    from db import build_views
+
+    build_views(str(DB_PATH))
     print(report.to_string(index=False))

@@ -67,7 +67,8 @@ ORDER BY jour_num;
 
 -- 6. Sales per city
 CREATE VIEW v_villes AS
-SELECT ville, SUM(montant) AS ventes, COUNT(DISTINCT client) AS clients
+SELECT ville, SUM(montant) AS ventes,
+       COUNT(DISTINCT CASE WHEN client <> 'unknown' THEN client END) AS clients  -- named clients only
 FROM v_ventes
 GROUP BY ville
 ORDER BY ventes DESC;

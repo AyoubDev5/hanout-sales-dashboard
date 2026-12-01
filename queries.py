@@ -60,7 +60,8 @@ def top_clients(db_path: str, mois: list[str] | None = None, ville: str | None =
 
 def ventes_par_ville(db_path: str, mois: list[str] | None = None, ville: str | None = None) -> pd.DataFrame:
     where, params = _where(mois, ville)
-    return _read(db_path, f"""SELECT ville, SUM(montant) AS ventes, COUNT(DISTINCT client) AS clients
+    return _read(db_path, f"""SELECT ville, SUM(montant) AS ventes,
+        COUNT(DISTINCT CASE WHEN client <> 'unknown' THEN client END) AS clients
         FROM v_ventes{where} GROUP BY ville ORDER BY ventes DESC""", params)
 
 

@@ -27,7 +27,7 @@ app.py                            Streamlit dashboard
 | `sql/views.sql`, `db.py` | The business questions as SQL views |
 | `queries.py`, `app.py` | Filtered queries + the dashboard |
 | `pipeline.py` | Runs everything; `--results` writes [`RESULTS.md`](RESULTS.md) |
-| `tests/` | 45 pytest tests |
+| `tests/` | 50 pytest tests |
 
 ## Run it
 
@@ -37,7 +37,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python pipeline.py --results     # CSV -> clean -> SQLite -> views -> RESULTS.md
 streamlit run app.py             # open http://localhost:8501
-pytest                           # 45 tests
+pytest                           # 50 tests
 ```
 
 ## What the cleaning did
@@ -69,10 +69,10 @@ Live demo: *link coming soon*
 
 ## Key findings (from [`RESULTS.md`](RESULTS.md))
 
-- Revenue Jan–Nov 2026: **287,554 DH** from 4,915 sales (average basket 59 DH).
+- Gross sales Jan–Nov 2026: **287,554 DH** from 4,915 sales lines (average 59 DH per line; one line = one product in a sale). Net of returns: 284,278 DH.
 - **Zit (5L)** is the top product (73,720 DH), then Atay (1kg) and Gaz (bouta).
-- During Ramadan (19 Feb – 19 Mar 2026) the shop sold **+62% per day**; March is the best month.
-- The top 10 clients bring **35.7%** of revenue.
+- During Ramadan (19 Feb – 19 Mar 2026) the shop sold **+62% per day**; March is the best month. (The generator planted about +40% more sales per day; random variation explains the rest.)
+- The top 10 clients (out of 150 named clients) bring **35.7%** of revenue.
 - **20.6%** of revenue is sold on credit (*carnet*): worth tracking who pays back.
 
 ## Notes
