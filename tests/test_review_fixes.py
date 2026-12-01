@@ -53,9 +53,11 @@ def test_app_runs_with_honest_labels(db, monkeypatch):
     monkeypatch.setattr(clean_mod, "DB_PATH", Path(db))
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
     assert not at.exception
-    labels = [m.label for m in at.metric]
-    assert labels[:4] == ["Gross sales", "Sales lines", "Average sale", "Credit sales (carnet)"]
-    assert labels[4:] == ["Rows removed", "Rows moved to returns", "Values fixed"]
+    html = "\n".join(m.value for m in at.markdown)
+    for label in ["Gross sales", "Sales lines", "Average sale", "Credit sales (carnet)",
+                  "Rows removed", "Rows moved to returns", "Values fixed"]:
+        assert f'<p class="kpi-label">{label}' in html, label
+    assert "Revenue" not in html.split("kpi-label")[1][:40]  # no old 'Revenue' KPI
 
 
 def test_no_deprecated_width_argument():

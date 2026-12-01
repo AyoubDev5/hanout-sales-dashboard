@@ -40,7 +40,8 @@ def kpis(db_path: str, mois: list[str] | None = None, ville: str | None = None) 
 
 def ventes_par_mois(db_path: str, mois: list[str] | None = None, ville: str | None = None) -> pd.DataFrame:
     where, params = _where(mois, ville)
-    return _read(db_path, f"""SELECT mois, SUM(montant) AS ventes, COUNT(*) AS commandes
+    return _read(db_path, f"""SELECT mois, SUM(montant) AS ventes, COUNT(*) AS commandes,
+               COALESCE(SUM(CASE WHEN paiement = 'carnet' THEN montant END), 0) AS carnet
         FROM v_ventes{where} GROUP BY mois ORDER BY mois""", params)
 
 

@@ -27,7 +27,7 @@ app.py                            Streamlit dashboard
 | `sql/views.sql`, `db.py` | The business questions as SQL views |
 | `queries.py`, `app.py` | Filtered queries + the dashboard |
 | `pipeline.py` | Runs everything; `--results` writes [`RESULTS.md`](RESULTS.md) |
-| `tests/` | 51 pytest tests |
+| `tests/` | 52 pytest tests |
 
 ## Run it
 
@@ -37,7 +37,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python pipeline.py --results     # CSV -> clean -> SQLite -> views -> RESULTS.md
 streamlit run app.py             # open http://localhost:8501
-pytest                           # 51 tests
+pytest                           # 52 tests
 ```
 
 ## What the cleaning did
@@ -59,7 +59,7 @@ From 5,155 raw rows to 4,915 clean sales + 50 returns:
 
 ## Dashboard
 
-Two tabs, filters by month and city. Dark theme in the Code w Atay colors; chart colors checked for color-blind readability.
+Two tabs, filters by month and city. Dark theme in the Code w Atay colors, KPI cards with monthly mini-bars and month-over-month change, chart colors checked for color-blind readability.
 
 ![Dashboard: KPIs and revenue per month with Ramadan shaded](docs/screenshots/dashboard.jpg)
 

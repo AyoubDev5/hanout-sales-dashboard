@@ -55,6 +55,11 @@ def test_cities_and_report(db):
     assert "etape" in cleaning_report(db).columns
 
 
+def test_month_series_has_carnet(db):
+    m = ventes_par_mois(db)
+    assert round(m["carnet"].sum(), 2) == round(kpis(db)["ventes_carnet"], 2)
+
+
 def test_ventes_par_jour(db):
     from queries import ventes_par_jour
     d = ventes_par_jour(db)
