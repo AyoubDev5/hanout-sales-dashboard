@@ -55,6 +55,18 @@ def test_cities_and_report(db):
     assert "etape" in cleaning_report(db).columns
 
 
+def test_credit_par_client(db):
+    from queries import credit_par_client
+    c = credit_par_client(db, n=500)
+    assert round(c["ventes_carnet"].sum(), 2) == round(kpis(db)["ventes_carnet"], 2)
+    assert list(c["ventes_carnet"]) == sorted(c["ventes_carnet"], reverse=True)
+    nador = credit_par_client(db, ville="Nador", n=500)
+    assert round(nador["ventes_carnet"].sum(), 2) == round(kpis(db, ville="Nador")["ventes_carnet"], 2)
+    assert (nador["ville"] == "Nador").all()
+    assert len(credit_par_client(db)) == 10
+    assert credit_par_client(db, mois=["2026-12"]).empty
+
+
 def test_month_series_has_carnet(db):
     m = ventes_par_mois(db)
     assert round(m["carnet"].sum(), 2) == round(kpis(db)["ventes_carnet"], 2)

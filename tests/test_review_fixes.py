@@ -51,13 +51,20 @@ def test_app_runs_with_honest_labels(db, monkeypatch):
 
     import clean as clean_mod
     monkeypatch.setattr(clean_mod, "DB_PATH", Path(db))
+    expected = {
+        "views/overview.py": ["Gross sales", "Sales lines", "Average sale", "Credit sales (carnet)"],
+        "views/products.py": ["Top product", "Top 3 share", "Products sold"],
+        "views/clients.py": ["Named clients", "Top 10 share", "Credit sales (carnet)"],
+        "views/cleaning.py": ["Rows removed", "Rows moved to returns", "Values fixed"],
+    }
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
-    assert not at.exception
-    html = "\n".join(m.value for m in at.markdown)
-    for label in ["Gross sales", "Sales lines", "Average sale", "Credit sales (carnet)",
-                  "Rows removed", "Rows moved to returns", "Values fixed"]:
-        assert f'<p class="kpi-label">{label}' in html, label
-    assert "Revenue" not in html.split("kpi-label")[1][:40]  # no old 'Revenue' KPI
+    for page, labels in expected.items():
+        at.switch_page(page).run()
+        assert not at.exception, (page, at.exception)
+        html = "\n".join(m.value for m in at.markdown)
+        for label in labels:
+            assert f'<p class="kpi-label">{label}' in html, (page, label)
+        assert "Synthetic data" in html  # disclosure in the sidebar on every page
 
 
 def test_no_deprecated_width_argument():

@@ -25,9 +25,10 @@ app.py                            Streamlit dashboard
 | `generate_data.py` | Builds the messy CSV (seeded, reproducible) |
 | `clean.py` | pandas cleaning; every step is logged in `cleaning_report` |
 | `sql/views.sql`, `db.py` | The business questions as SQL views |
-| `queries.py`, `app.py` | Filtered queries + the dashboard |
+| `queries.py` | Filtered SQL queries used by the dashboard |
+| `app.py`, `views/`, `ui.py` | Dashboard: sidebar shell, one file per page, shared design |
 | `pipeline.py` | Runs everything; `--results` writes [`RESULTS.md`](RESULTS.md) |
-| `tests/` | 52 pytest tests |
+| `tests/` | 53 pytest tests |
 
 ## Run it
 
@@ -37,7 +38,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python pipeline.py --results     # CSV -> clean -> SQLite -> views -> RESULTS.md
 streamlit run app.py             # open http://localhost:8501
-pytest                           # 52 tests
+pytest                           # 53 tests
 ```
 
 ## What the cleaning did
@@ -59,13 +60,13 @@ From 5,155 raw rows to 4,915 clean sales + 50 returns:
 
 ## Dashboard
 
-Two tabs, filters by month and city. Dark theme in the Code w Atay colors, KPI cards with monthly mini-bars and month-over-month change, chart colors checked for color-blind readability.
+An app with a sidebar: four pages (Overview, Products, Clients, Data cleaning) and month/city filters that apply to every sales page. Dark theme in the Code w Atay colors, Fira Sans/Fira Code, chart colors checked for color-blind readability.
 
-![Dashboard: KPIs and revenue per month with Ramadan shaded](docs/screenshots/dashboard.jpg)
+![Overview: KPI strip with monthly mini-bars and month-over-month change, revenue per month with Ramadan shaded](docs/screenshots/overview.jpg)
 
-![Top products, top clients, cities and weekdays](docs/screenshots/dashboard_charts.jpg)
-
-![Data cleaning tab: rows removed, moved and fixed per step](docs/screenshots/dashboard_cleaning.jpg)
+| Products | Clients | Data cleaning |
+|---|---|---|
+| ![Products page](docs/screenshots/products.jpg) | ![Clients page](docs/screenshots/clients.jpg) | ![Data cleaning page](docs/screenshots/cleaning.jpg) |
 
 Live demo: *link coming soon*
 

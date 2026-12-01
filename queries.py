@@ -59,6 +59,15 @@ def top_clients(db_path: str, mois: list[str] | None = None, ville: str | None =
         FROM v_ventes{where} GROUP BY client, ville ORDER BY ventes DESC LIMIT ?""", params + [n])
 
 
+def credit_par_client(db_path: str, mois: list[str] | None = None, ville: str | None = None,
+                      n: int = 10) -> pd.DataFrame:
+    """Sales on the carnet per (client, city), biggest first."""
+    where, params = _where(mois, ville)
+    where = (where + " AND " if where else " WHERE ") + "paiement = 'carnet'"
+    return _read(db_path, f"""SELECT client, ville, SUM(montant) AS ventes_carnet
+        FROM v_ventes{where} GROUP BY client, ville ORDER BY ventes_carnet DESC LIMIT ?""", params + [n])
+
+
 def ventes_par_ville(db_path: str, mois: list[str] | None = None, ville: str | None = None) -> pd.DataFrame:
     where, params = _where(mois, ville)
     return _read(db_path, f"""SELECT ville, SUM(montant) AS ventes,
